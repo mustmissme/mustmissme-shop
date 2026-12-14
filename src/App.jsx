@@ -241,6 +241,7 @@ brandsMap[brandSlug].categories[catKey].push({
   order_link: orderLinkRaw || CONTACT_LINKS.line,
   in_stock: inStock,
   best_seller: bestSeller,
+  gender,
 });
         });
         setData({ brands: Object.values(brandsMap) });
