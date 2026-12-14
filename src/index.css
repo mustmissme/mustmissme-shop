@@ -632,3 +632,6 @@ body {
     grid-template-columns: 200px 1fr;
   }
 }
+.gender-switch { display: flex; justify-content: center; padding: 8px 0; }
+.gender-switch button { padding: 6px 24px; border: 1px solid #000; background: #fff; color: #000; cursor: pointer; }
+.gender-switch button.is-on { background: #000; color: #fff; }
