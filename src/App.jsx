@@ -131,6 +131,7 @@ function App() {
   const [error, setError] = useState("");
   const [view, setView] = useState("home"); // 'home' | 'brands' | 'brand' | 'in-stock'
   const [activeBrandSlug, setActiveBrandSlug] = useState(null);
+  const [gender, setGender] = useState("ALL"); // 'ALL' | 'MEN'
   useEffect(() => {
     setLoading(true);
     setError("");
@@ -178,6 +179,7 @@ function App() {
           const orderLinkRaw = (c[8]?.v || "").trim();
           const inStock = Number(c[9]?.v || 0); // IN-STOCK
           const bestSeller = Number(c[10]?.v || 0);
+          const gender = String(c[11]?.v || "").trim().toUpperCase();
           if (!brandSlug || brandSlug === "brand_slug") return;
           if (!sku || !name) return;
           if (!brandsMap[brandSlug]) {
@@ -250,7 +252,27 @@ brandsMap[brandSlug].categories[catKey].push({
         setLoading(false);
       });
   }, []);
-  const brands = data?.brands || [];
+  const everyBrand = data?.brands || [];
+  const brands =
+  gender === "MEN"
+    ? everyBrand
+        .map((b) => ({
+          ...b,
+          categories: Object.fromEntries(
+            Object.entries(b.categories).map(([cat, list]) => [
+              cat,
+              list.filter((p) => ["MEN", "UNISEX"].includes(p.gender)),
+            ])
+          ),
+        }))
+        .filter((b) => Object.values(b.categories).some((l) => l.length > 0))
+    : everyBrand;
+
+const handleGender = (value) => {
+  setGender(value);
+  if (view === "brand") setView("brands");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
   const activeBrand =
     view === "brand"
       ? brands.find((b) => b.slug === activeBrandSlug)
@@ -289,6 +311,8 @@ const bestSellers = allProducts.filter(
           setActiveBrandSlug(null);
         }}
         currentView={view}
+        gender={gender}
+        onGender={handleGender}
       />
       <main className="page">
         {loading && <p className="status-text">กำลังโหลดสินค้า...</p>}
@@ -322,7 +346,7 @@ const bestSellers = allProducts.filter(
   );
 }
 /* ---------------- HEADER ---------------- */
-function Header({ onHome, onBrands, onStock, currentView }) {
+function Header({ onHome, onBrands, onStock, currentView, gender, onGender }) {
   return (
     <header className="site-header">
       <div className="header-top">
@@ -375,12 +399,23 @@ function Header({ onHome, onBrands, onStock, currentView }) {
         </div>
       </div>
       <div className="header-navbar">
+        <div className="gender-switch">
+          {["ALL", "MEN"].map((g) => (
+            <button
+              key={g}
+              type="button"
+              className={gender === g ? "is-on" : ""}
+              aria-pressed={gender === g}
+              onClick={() => onGender(g)}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
         <nav className="header-nav-inner">
           <button
             type="button"
-            className={`nav-item ${
-              currentView === "home" ? "nav-item--active" : ""
-            }`}
+            className={`nav-item ${currentView === "home" ? "nav-item--active" : ""}`}
             onClick={onHome}
           >
             HOMEPAGE
@@ -388,9 +423,7 @@ function Header({ onHome, onBrands, onStock, currentView }) {
           <button
             type="button"
             className={`nav-item ${
-              currentView === "brands" || currentView === "brand"
-                ? "nav-item--active"
-                : ""
+              currentView === "brands" || currentView === "brand" ? "nav-item--active" : ""
             }`}
             onClick={onBrands}
           >
@@ -398,9 +431,7 @@ function Header({ onHome, onBrands, onStock, currentView }) {
           </button>
           <button
             type="button"
-            className={`nav-item ${
-              currentView === "stock" ? "nav-item--active" : ""
-            }`}
+            className={`nav-item ${currentView === "stock" ? "nav-item--active" : ""}`}
             onClick={onStock}
           >
             IN-STOCK
@@ -408,8 +439,6 @@ function Header({ onHome, onBrands, onStock, currentView }) {
         </nav>
       </div>
     </header>
-  );
-}
 /* ---------- HOMEPAGE ---------- */
 function HomeSection({
   onShopNow,
