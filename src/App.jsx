@@ -26,6 +26,7 @@ const BASE_BRANDS = [
   { slug: "dnd4des", name: "DND4DES", logo: "/brands/dnd4des.png", category: "CLOTHING" },
   { slug: "numbasia", name: "NUMBASIA", logo: "/brands/Numb Asia.png", category: "CLOTHING" },
   { slug: "startexceedend", name: "STARTEXCEEDEND", logo: "/brands/STARTEXCEEDEND.png", category: "CLOTHING" },
+  { slug: "fourth3ex", name: "FOURTH3EX", logo: "/brands/Fourth3ex.png", category: "CLOTHING" },
   { slug: "yangzifan", name: "YANGZIFAN", logo: "/brands/yangzifan.png", category: "CLOTHING" },
   { slug: "weekendhub", name: "WEEKENDHUB", logo: "/brands/weekendhub.png", category: "CLOTHING" },
   { slug: "young-stage", name: "YOUNG STAGE", logo: "/brands/young-stage.png", category: "CLOTHING" },
