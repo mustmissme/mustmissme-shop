@@ -439,6 +439,8 @@ function Header({ onHome, onBrands, onStock, currentView, gender, onGender }) {
         </nav>
       </div>
     </header>
+      );
+}
 /* ---------- HOMEPAGE ---------- */
 function HomeSection({
   onShopNow,
