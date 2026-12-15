@@ -128,6 +128,31 @@ function parseDetails(raw) {
     )
     .filter(Boolean);
 }
+function parseSizeChart(raw) {
+  if (!raw) return [];
+  return raw
+    .split(";")
+    .map((g) => g.trim())
+    .filter(Boolean)
+    .map((g) => {
+      const [title, sizes, ...rows] = g.split("|").map((s) => s.trim());
+      return {
+        title,
+        sizes: (sizes || "").split(",").map((s) => s.trim()),
+        rows: rows
+          .map((r) => {
+            const i = r.indexOf(":");
+            if (i < 1) return null;
+            return {
+              label: r.slice(0, i).trim(),
+              values: r.slice(i + 1).split(",").map((v) => v.trim()),
+            };
+          })
+          .filter(Boolean),
+      };
+    })
+    .filter((t) => t.sizes[0] && t.rows.length);
+}
 /* ---------------- MAIN APP ---------------- */
 function App() {
   const [data, setData] = useState(null);
@@ -184,6 +209,7 @@ function App() {
           const inStock = Number(c[9]?.v || 0); // IN-STOCK
           const bestSeller = Number(c[10]?.v || 0);
           const gender = String(c[11]?.v || "").trim().toUpperCase();
+          const sizeChartRaw = String(c[12]?.v || "").trim();
           if (!brandSlug || brandSlug === "brand_slug") return;
           if (!sku || !name) return;
           if (!brandsMap[brandSlug]) {
@@ -246,6 +272,7 @@ brandsMap[brandSlug].categories[catKey].push({
   in_stock: inStock,
   best_seller: bestSeller,
   gender,
+  size_chart: parseSizeChart(sizeChartRaw),
 });
         });
         setData({ brands: Object.values(brandsMap) });
@@ -705,11 +732,94 @@ function StockPage({ brands }) {
     </section>
   );
 }
+function SizeChartModal({ product, onClose }) {
+  const [tab, setTab] = useState(0);
+  const [unit, setUnit] = useState("CM");
+  const chart = product.size_chart[tab];
+
+  const conv = (v) =>
+    unit === "CM"
+      ? v
+      : v.replace(/\d+(\.\d+)?/g, (n) => (Number(n) / 2.54).toFixed(1));
+
+  return (
+    <div
+      className="sc-overlay"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
+    >
+      <div className="sc-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="sc-head">
+          <h3>SIZE CHART</h3>
+          <button type="button" className="sc-close" onClick={onClose}>✕</button>
+        </div>
+        <p className="sc-product">{product.name}</p>
+
+        {product.size_chart.length > 1 && (
+          <div className="sc-tabs">
+            {product.size_chart.map((t, i) => (
+              <button
+                key={t.title}
+                type="button"
+                className={i === tab ? "is-on" : ""}
+                onClick={() => setTab(i)}
+              >
+                {t.title}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="sc-unit">
+          {["CM", "IN"].map((u) => (
+            <button
+              key={u}
+              type="button"
+              className={unit === u ? "is-on" : ""}
+              onClick={() => setUnit(u)}
+            >
+              {u}
+            </button>
+          ))}
+        </div>
+
+        <div className="sc-scroll">
+          <table className="sc-table">
+            <thead>
+              <tr>
+                <th>{unit.toLowerCase()}</th>
+                {chart.sizes.map((s) => (
+                  <th key={s}>{s}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {chart.rows.map((r) => (
+                <tr key={r.label}>
+                  <td>{r.label}</td>
+                  {chart.sizes.map((_, i) => (
+                    <td key={i}>{conv(r.values[i] || "-")}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="sc-note">
+          วัดขนาดสินค้าวางราบ อาจคลาดเคลื่อน ±2 ซม. (±1 นิ้ว)
+        </p>
+      </div>
+    </div>
+  );
+}
 /* ---------- PRODUCT CARD ---------- */
 function ProductCard({ product, onClick }) {
   const images = product.images || [];
   const [currentIndex, setCurrentIndex] = useState(0);
   const stripRef = useRef(null);
+  const [showChart, setShowChart] = useState(false);
 
   const handleScroll = () => {
     if (!stripRef.current) return;
@@ -767,6 +877,27 @@ function ProductCard({ product, onClick }) {
             <li key={i}>{d}</li>
           ))}
         </ul>
+
+        
+          {product.size_chart?.length > 0 && (
+          <button
+            type="button"
+            className="size-chart-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowChart(true);
+            }}
+          >
+            Size chart
+          </button>
+        )}
+        {showChart && (
+          <SizeChartModal
+            product={product}
+            onClose={() => setShowChart(false)}
+          />
+        )}
+
         <a
           className="primary-btn full-width"
           href={product.order_link}
