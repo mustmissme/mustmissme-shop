@@ -705,3 +705,7 @@ body {
   padding-left: 0;
   margin-left: 0;
 }
+
+.product-details strong {
+  color: #000;
+}
