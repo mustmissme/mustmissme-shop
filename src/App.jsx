@@ -736,6 +736,13 @@ function StockPage({ brands }) {
 function SizeChartModal({ product, onClose }) {
   const [tab, setTab] = useState(0);
   const [unit, setUnit] = useState("CM");
+  useEffect(() => {
+  const prev = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  return () => {
+    document.body.style.overflow = prev;
+  };
+}, []);
   const chart = product.size_chart[tab];
 
   const conv = (v) =>
@@ -754,8 +761,18 @@ function SizeChartModal({ product, onClose }) {
       <div className="sc-modal" onClick={(e) => e.stopPropagation()}>
         <div className="sc-head">
           <h3>SIZE CHART</h3>
-          <button type="button" className="sc-close" onClick={onClose}>✕</button>
-        </div>
+          <button
+           type="button"
+    className="sc-close"
+    aria-label="Close"
+    onClick={(e) => {
+      e.stopPropagation();
+      onClose();
+    }}
+  >
+    ✕
+  </button>
+</div>     
         <p className="sc-product">{product.name}</p>
 
         {product.size_chart.length > 1 && (
