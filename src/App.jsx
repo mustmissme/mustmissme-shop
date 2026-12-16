@@ -129,6 +129,11 @@ function parseDetails(raw) {
     )
     .filter(Boolean);
 }
+function renderBold(text) {
+  return String(text)
+    .split(/\*\*(.+?)\*\*/g)
+    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
 function parseSizeChart(raw) {
   if (!raw) return [];
   return raw
@@ -894,7 +899,7 @@ function ProductCard({ product, onClick }) {
         </p>
         <ul className="product-details">
           {product.details?.map((d, i) => (
-            <li key={i}>{d}</li>
+            <li key={i}>{renderBold(d)}</li>
           ))}
         </ul>
 
