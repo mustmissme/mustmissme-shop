@@ -658,20 +658,33 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
   }
-  .product-card {
+  .product-card,
+  .product-card:hover,
+  .product-card:active {
     padding: 0;
     border-radius: 0;
     box-shadow: none;
+    transform: none !important;
+    -webkit-tap-highlight-color: transparent;
   }
   .carousel-container {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
     border-radius: 0;
   }
-  .carousel-image {
+  .carousel-strip {
+    height: 100%;
+  }
+  .carousel-image,
+  .product-card:hover .carousel-image,
+  .product-card:active .carousel-image {
     flex: 0 0 100%;
     width: 100%;
-    aspect-ratio: 3 / 5;
+    height: 100%;
+    aspect-ratio: auto;
     object-fit: cover;
     border-radius: 0;
+    transform: none !important;
   }
   .product-body {
     padding: 10px 8px 14px;
