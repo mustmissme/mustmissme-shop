@@ -640,7 +640,9 @@ body {
 .sc-modal { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: #fff; color: #000; padding: 20px; border-radius: 16px 16px 0 0; }
 .sc-head { display: flex; justify-content: space-between; align-items: center; }
 .sc-head h3 { margin: 0; }
-.sc-close { border: 0; background: none; font-size: 20px; cursor: pointer; }
+.sc-close { width: 44px; height: 44px; border: 0; background: none; color: #000; font-size: 24px; line-height: 1; cursor: pointer; }
+.sc-overlay { cursor: pointer; overscroll-behavior: contain; }
+.sc-modal { cursor: auto; overscroll-behavior: contain; }
 .sc-product { color: #666; font-size: 14px; }
 .sc-tabs, .sc-unit { display: flex; gap: 8px; margin: 12px 0; }
 .sc-tabs button, .sc-unit button { padding: 6px 16px; border: 1px solid #000; background: #fff; color: #000; cursor: pointer; }
@@ -650,3 +652,34 @@ body {
 .sc-table th, .sc-table td { padding: 10px 8px; border-bottom: 1px solid #ddd; }
 .sc-table td:first-child, .sc-table th:first-child { text-align: left; }
 .sc-note { color: #888; font-size: 12px; }
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .carousel-container {
+    border-radius: 0;
+  }
+  .carousel-image {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 3 / 5;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .product-body {
+    padding: 10px 8px 14px;
+  }
+  .product-name {
+    font-size: 14px;
+  }
+  .product-details {
+    font-size: 11px;
+  }
+}
