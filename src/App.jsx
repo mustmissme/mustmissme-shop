@@ -789,7 +789,8 @@ function SizeChartModal({ product, onClose }) {
             ))}
           </div>
         )}
-
+        
+        <p style={{ fontWeight: 600, margin: "8px 0" }}>{chart.title}</p>
         <div className="sc-unit">
           {["CM", "IN"].map((u) => (
             <button
