@@ -699,3 +699,9 @@ body {
     font-size: 11px;
   }
 }
+
+.product-details {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
