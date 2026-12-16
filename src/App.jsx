@@ -1,6 +1,7 @@
 // src/App.jsx
 
 import React, { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 
 /* ---------------- GOOGLE SHEET ---------------- */
 const SHEET_URL =
@@ -742,7 +743,7 @@ function SizeChartModal({ product, onClose }) {
       ? v
       : v.replace(/\d+(\.\d+)?/g, (n) => (Number(n) / 2.54).toFixed(1));
 
-  return (
+  return createPortal(
     <div
       className="sc-overlay"
       onClick={(e) => {
@@ -811,7 +812,8 @@ function SizeChartModal({ product, onClose }) {
           วัดขนาดสินค้าวางราบ อาจคลาดเคลื่อน ±2 ซม. (±1 นิ้ว)
         </p>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 /* ---------- PRODUCT CARD ---------- */
