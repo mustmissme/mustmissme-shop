@@ -734,3 +734,20 @@ body {
     font-size: 13px;
   }
 }
+
+.product-name { font-size: 16px; }
+.product-price { font-size: 17px; }
+.product-brand { font-size: 13px; }
+.product-details { font-size: 14px; line-height: 1.6; }
+.nav-item { font-size: 15px; }
+.sidebar-item { font-size: 14px; }
+.brand-name { font-size: 14px; }
+.brand-cat-btn { font-size: 14px; }
+.search-input { font-size: 16px; }
+.size-chart-btn { font-size: 14px; }
+
+@media (max-width: 768px) {
+  .product-name { font-size: 15px; }
+  .product-price { font-size: 16px; }
+  .product-details { font-size: 13px; }
+}
