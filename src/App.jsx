@@ -493,6 +493,7 @@ function HomeSection({
   onSelectBrand,
 }) {
   const [visible, setVisible] = useState(12);
+
   return (
     <>
       {/* HERO */}
