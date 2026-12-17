@@ -878,19 +878,20 @@ function ProductCard({ product, onClick }) {
       <div className="carousel-container">
         {images.length > 0 ? (
           <>
-            <div
+          <div
               className="carousel-strip"
               ref={stripRef}
               onScroll={handleScroll}
             >
-              <img
-  key={i}
-  src={optimizeImg(src)}
-  alt={product.name}
-  className="carousel-image"
-  loading="lazy"
-  decoding="async"
-/>
+              {images.map((src, i) => (
+                <img
+                  key={i}
+                  src={optimizeImg(src)}
+                  alt={product.name}
+                  className="carousel-image"
+                  loading="lazy"
+                  decoding="async"
+                />
               ))}
             </div>
 
