@@ -129,6 +129,11 @@ function parseDetails(raw) {
     )
     .filter(Boolean);
 }
+function optimizeImg(url, w = 700) {
+  if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url;
+  if (/\/upload\/[^/]*(w_|f_|q_)/.test(url)) return url;
+  return url.replace("/upload/", `/upload/f_auto,q_auto,w_${w}/`);
+}
 function renderBold(text) {
   return String(text)
     .split(/\*\*(.+?)\*\*/g)
@@ -487,6 +492,7 @@ function HomeSection({
   allProducts,
   onSelectBrand,
 }) {
+  const [visible, setVisible] = useState(12);
   return (
     <>
       {/* HERO */}
@@ -523,18 +529,30 @@ function HomeSection({
 
       {/* ALL PRODUCTS */}
       <section className="home-products">
-  <h2 className="section-title">All Products</h2>
+        <h2 className="section-title">All Products</h2>
 
-  <div className="products-grid">
-    {allProducts.map((p) => (
-      <ProductCard
-        key={p.sku}
-        product={p}
-        onClick={() => onSelectBrand(p.brand_slug)}
-      />
-    ))}
-  </div>
-</section>
+        <div className="products-grid">
+          {allProducts.slice(0, visible).map((p) => (
+            <ProductCard
+              key={p.sku}
+              product={p}
+              onClick={() => onSelectBrand(p.brand_slug)}
+            />
+          ))}
+        </div>
+
+        {visible < allProducts.length && (
+          <div style={{ textAlign: "center", marginTop: 24 }}>
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() => setVisible((v) => v + 12)}
+            >
+              ดูเพิ่มเติม
+            </button>
+          </div>
+        )}
+      </section>
     </>
   );
 }
@@ -589,6 +607,7 @@ function BrandsGrid({ brands, onSelectBrand }) {
                   src={brand.logo}
                   alt={brand.name}
                   className="brand-logo"
+                  loading="lazy"
                 />
               </div>
               <span className="brand-name">{brand.name}</span>
@@ -863,13 +882,14 @@ function ProductCard({ product, onClick }) {
               ref={stripRef}
               onScroll={handleScroll}
             >
-              {images.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}               // ✅ ใช้ path ที่ถูกส่งมาโดยตรง
-                  alt={product.name}
-                  className="carousel-image"
-                />
+              <img
+  key={i}
+  src={optimizeImg(src)}
+  alt={product.name}
+  className="carousel-image"
+  loading="lazy"
+  decoding="async"
+/>
               ))}
             </div>
 
