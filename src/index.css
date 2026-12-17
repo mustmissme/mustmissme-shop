@@ -713,3 +713,24 @@ body {
 .product-details strong {
   color: #000;
 }
+
+@media (min-width: 1024px) {
+  .page {
+    max-width: 1680px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .brand-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .products-grid {
+    gap: 24px;
+  }
+  .product-name {
+    font-size: 16px;
+  }
+  .product-details {
+    font-size: 13px;
+  }
+}
