@@ -777,8 +777,8 @@ function SizeChartModal({ product, onClose }) {
 }, []);
   const chart = product.size_chart[tab];
 
-  const conv = (v) =>
-    unit === "CM"
+    const conv = (v, label) =>
+    unit === "CM" || /^(EU|US|UK|CN|JP|KR|TH|SIZE)/i.test(label)
       ? v
       : v.replace(/\d+(\.\d+)?/g, (n) => (Number(n) / 2.54).toFixed(1));
 
@@ -851,7 +851,7 @@ function SizeChartModal({ product, onClose }) {
                 <tr key={r.label}>
                   <td>{r.label}</td>
                   {chart.sizes.map((_, i) => (
-                    <td key={i}>{conv(r.values[i] || "-")}</td>
+                    <td key={i}>{conv(r.values[i] || "-", r.label)}</td>
                   ))}
                 </tr>
               ))}
