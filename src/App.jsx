@@ -171,7 +171,7 @@ function App() {
   const [error, setError] = useState("");
   const [view, setView] = useState("home"); // 'home' | 'brands' | 'brand' | 'in-stock'
   const [activeBrandSlug, setActiveBrandSlug] = useState(null);
-  const [gender, setGender] = useState("ALL"); // 'ALL' | 'MEN'
+  const [gender, setGender] = useState("WOMEN"); // 'WOMEN' | 'MEN'
   useEffect(() => {
     setLoading(true);
     setError("");
@@ -296,20 +296,27 @@ brandsMap[brandSlug].categories[catKey].push({
       });
   }, []);
   const everyBrand = data?.brands || [];
-  const brands =
-  gender === "MEN"
-    ? everyBrand
-        .map((b) => ({
-          ...b,
-          categories: Object.fromEntries(
-            Object.entries(b.categories).map(([cat, list]) => [
-              cat,
-              list.filter((p) => ["MEN", "UNISEX"].includes(p.gender)),
-            ])
-          ),
-        }))
-        .filter((b) => Object.values(b.categories).some((l) => l.length > 0))
-    : everyBrand;
+  const brands = everyBrand
+    .map((b) => ({
+      ...b,
+      categories: Object.fromEntries(
+        Object.entries(b.categories).map(([cat, list]) => [
+          cat,
+          list.filter((p) => {
+            const g = p.gender || "WOMEN";
+            return g === "UNISEX" || g === gender;
+          }),
+        ])
+      ),
+    }))
+    .filter((b) => {
+      const shown = Object.values(b.categories).some((l) => l.length > 0);
+      const hasAny = (
+        everyBrand.find((x) => x.slug === b.slug)?.categories ?? {}
+      );
+      const noProductsYet = !Object.values(hasAny).some((l) => l.length > 0);
+      return shown || (gender === "WOMEN" && noProductsYet);
+    });
 
 const handleGender = (value) => {
   setGender(value);
@@ -443,7 +450,7 @@ function Header({ onHome, onBrands, onStock, currentView, gender, onGender }) {
       </div>
       <div className="header-navbar">
         <div className="gender-switch">
-          {["ALL", "MEN"].map((g) => (
+          {["WOMEN", "MEN"].map((g) => (
             <button
               key={g}
               type="button"
