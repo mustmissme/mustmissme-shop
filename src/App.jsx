@@ -888,35 +888,9 @@ function ProductCard({ product, onClick }) {
   return (
     <article className="product-card" onClick={onClick}>
       <div className="carousel-container">
-        {images.length > 0 ? (
+                {images.length > 0 ? (
           <>
-          <div
-            {images.length > 1 && (
-  <>
-    <button
-      type="button"
-      className="carousel-arrow carousel-arrow--prev"
-      aria-label="Previous image"
-      onClick={(e) => {
-        e.stopPropagation();
-        scrollByDir(-1);
-      }}
-    >
-      ‹
-    </button>
-    <button
-      type="button"
-      className="carousel-arrow carousel-arrow--next"
-      aria-label="Next image"
-      onClick={(e) => {
-        e.stopPropagation();
-        scrollByDir(1);
-      }}
-    >
-      ›
-    </button>
-  </>
-)}
+            <div
               className="carousel-strip"
               ref={stripRef}
               onScroll={handleScroll}
@@ -932,6 +906,33 @@ function ProductCard({ product, onClick }) {
                 />
               ))}
             </div>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="carousel-arrow carousel-arrow--prev"
+                  aria-label="Previous image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    scrollByDir(-1);
+                  }}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="carousel-arrow carousel-arrow--next"
+                  aria-label="Next image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    scrollByDir(1);
+                  }}
+                >
+                  ›
+                </button>
+              </>
+            )}
 
             {images.length > 1 && (
               <div className="carousel-dots">
