@@ -625,11 +625,6 @@ body {
   }
 }
 
-
-  .brand-layout {
-    grid-template-columns: 200px 1fr;
-  }
-}
 .gender-switch { display: flex; justify-content: center; padding: 8px 0; }
 .gender-switch button { padding: 6px 24px; border: 1px solid #000; background: #fff; color: #000; cursor: pointer; }
 .gender-switch button.is-on { background: #000; color: #fff; }
@@ -746,58 +741,6 @@ body {
   .product-details { font-size: 13px; }
 }
 
-@media (min-width: 1024px) {
-  .page {
-    max-width: 1800px;
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-  .brand-layout {
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 32px;
-    align-items: start;
-  }
-  .sidebar {
-    position: sticky;
-    top: 16px;
-  }
-  .brand-content {
-    max-width: none;
-    width: 100%;
-  }
-  .products-grid {
-    --product-cols: 3;
-    gap: 24px;
-    align-items: start;
-  }
-  .product-card {
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .carousel-container {
-    aspect-ratio: auto;
-    height: auto;
-    border-radius: 0;
-  }
-  .carousel-strip {
-    height: auto;
-    align-items: flex-start;
-  }
-  .carousel-image {
-    flex: 0 0 100%;
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    object-fit: contain;
-    border-radius: 0;
-  }
-  .product-body {
-    padding: 12px 4px 20px;
-  }
-  .product-name { font-size: 16px; }
-  .product-details { font-size: 13px; }
-}
 
 .carousel-arrow {
   position: absolute;
@@ -825,11 +768,6 @@ body {
 }
 
 /* ===== รูปสินค้าเท่ากันทุกใบ 4:5 ===== */
-.product-card {
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
 .carousel-container {
   aspect-ratio: 4 / 5;
   height: auto;
@@ -870,10 +808,6 @@ body {
     gap: 28px;
     align-items: start;
   }
-  .sidebar {
-    position: sticky;
-    top: 16px;
-  }
   .brand-content {
     max-width: none;
     width: 100%;
@@ -882,10 +816,5 @@ body {
     --product-cols: 4;
     gap: 20px;
     align-items: start;
-  }
-}
-@media (min-width: 1700px) {
-  .products-grid {
-    --product-cols: 5;
   }
 }
