@@ -625,12 +625,6 @@ body {
   }
 }
 
-/* Laptop ขึ้นไป: products 4 คอลัมน์ */
-@media (min-width: 1024px) {
-  :root {
-    --brand-cols: 5;
-    --product-cols: 4;
-  }
 
   .brand-layout {
     grid-template-columns: 200px 1fr;
@@ -805,12 +799,6 @@ body {
   .product-details { font-size: 13px; }
 }
 
-@media (min-width: 1280px) {
-  .products-grid {
-    --product-cols: 4;
-  }
-}
-
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -834,4 +822,70 @@ body {
 .carousel-container:hover .carousel-arrow { opacity: 1; }
 @media (hover: none) {
   .carousel-arrow { display: none; }
+}
+
+/* ===== รูปสินค้าเท่ากันทุกใบ 4:5 ===== */
+.product-card {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.carousel-container {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0;
+  background: #f3f3f3;
+}
+.carousel-strip {
+  height: 100%;
+  gap: 0;
+  padding-bottom: 0;
+  align-items: stretch;
+}
+.carousel-image,
+.product-card:hover .carousel-image,
+.product-card:active .carousel-image {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  transform: none !important;
+}
+.product-body {
+  padding: 10px 6px 18px;
+}
+
+/* ===== คอม / แมค / ไอแพด: ใช้พื้นที่เต็มจอ ===== */
+@media (min-width: 1024px) {
+  .page {
+    max-width: none;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .brand-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 16px;
+  }
+  .brand-content {
+    max-width: none;
+    width: 100%;
+  }
+  .products-grid {
+    --product-cols: 4;
+    gap: 20px;
+    align-items: start;
+  }
+}
+@media (min-width: 1700px) {
+  .products-grid {
+    --product-cols: 5;
+  }
 }
