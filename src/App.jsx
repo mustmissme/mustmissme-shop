@@ -872,6 +872,11 @@ function ProductCard({ product, onClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const stripRef = useRef(null);
   const [showChart, setShowChart] = useState(false);
+  const scrollByDir = (dir) => {
+  const el = stripRef.current;
+  if (!el) return;
+  el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+};
 
   const handleScroll = () => {
     if (!stripRef.current) return;
@@ -886,6 +891,32 @@ function ProductCard({ product, onClick }) {
         {images.length > 0 ? (
           <>
           <div
+            {images.length > 1 && (
+  <>
+    <button
+      type="button"
+      className="carousel-arrow carousel-arrow--prev"
+      aria-label="Previous image"
+      onClick={(e) => {
+        e.stopPropagation();
+        scrollByDir(-1);
+      }}
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      className="carousel-arrow carousel-arrow--next"
+      aria-label="Next image"
+      onClick={(e) => {
+        e.stopPropagation();
+        scrollByDir(1);
+      }}
+    >
+      ›
+    </button>
+  </>
+)}
               className="carousel-strip"
               ref={stripRef}
               onScroll={handleScroll}
